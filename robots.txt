@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://michaelcai.me/sitemap.xml
+Sitemap: https://ykcai.github.io/sitemap.xml
