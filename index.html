@@ -31,6 +31,14 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
     />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/duotone/style.css"
+    />
     <link rel="stylesheet" href="css/v2.css" />
     <script>document.documentElement.classList.add("js");</script>
     <script type="application/ld+json">
@@ -75,11 +83,11 @@
       <div class="wrap top-inner">
         <a class="mark" href="#top">Michael Cai</a>
         <nav aria-label="Sections">
-          <a href="#practice">Practice</a>
-          <a href="#work">Work</a>
-          <a href="#method">Method</a>
-          <a href="#record">Record</a>
-          <a href="#contact">Contact</a>
+          <a href="#practice">What I do</a>
+          <a href="#work">The work</a>
+          <a href="#method">Decisions</a>
+          <a href="#record">Before</a>
+          <a href="#contact">Hello</a>
         </nav>
       </div>
     </header>
@@ -108,29 +116,45 @@
           <div class="now animate__animated animate__fadeInUp">
             <time datetime="2026-12">Now · December 2026</time>
             <p>
+              <i class="ph-duotone ph-bank" aria-hidden="true"></i>
               Delivery and application lead for a modernization program at a large Canadian financial institution.
               APIs, cloud engineering, integration, and multi-team release.
             </p>
           </div>
+          <p class="prompt animate__animated animate__fadeInUp">
+            <i class="ph ph-arrow-down" aria-hidden="true"></i>
+            Below is the evidence: the systems, the decisions, and the path that got here.
+          </p>
         </div>
       </section>
 
       <section class="band tint-teal" id="practice" aria-labelledby="practice-title">
         <div class="wrap">
-          <p class="kicker">01 — Practice</p>
-          <h2 id="practice-title">Practice</h2>
+          <p class="kicker">01</p>
+          <h2 id="practice-title">What do you actually do?</h2>
+          <p class="talk">A banking platform is the product. Event-driven services, the release path around them, and the calls that keep both from drifting.</p>
           <div class="practice-list">
             <article class="reveal">
-              <span class="num">01</span>
-              <h3>Platforms</h3>
+              <div class="skill-head">
+                <span class="icon icon-teal" aria-hidden="true"><i class="ph-duotone ph-stack"></i></span>
+                <div>
+                  <span class="num">01</span>
+                  <h3>Platforms</h3>
+                </div>
+              </div>
               <p>
                 Java, Spring Boot, Kafka, and event-driven services. Batch and real-time processing,
                 reconciliation, and the tracing standards that keep a platform operable after it ships.
               </p>
             </article>
             <article class="reveal">
-              <span class="num">02</span>
-              <h3>Delivery</h3>
+              <div class="skill-head">
+                <span class="icon icon-copper" aria-hidden="true"><i class="ph-duotone ph-users-three"></i></span>
+                <div>
+                  <span class="num">02</span>
+                  <h3>Delivery</h3>
+                </div>
+              </div>
               <p>
                 Architecture governance, release readiness, and coordination across pods, architects,
                 security, QA, and release management. Capacity, hiring, budgets, forecasts, and the
@@ -138,40 +162,67 @@
               </p>
             </article>
             <article class="reveal">
-              <span class="num">03</span>
-              <h3>Integration</h3>
+              <div class="skill-head">
+                <span class="icon icon-berry" aria-hidden="true"><i class="ph-duotone ph-plugs-connected"></i></span>
+                <div>
+                  <span class="num">03</span>
+                  <h3>Integration</h3>
+                </div>
+              </div>
               <p>
                 APIs in Node.js, TypeScript, and Java. OracleDB, ServiceNow incident and change validation,
                 entitlement checks, and internal tooling built so support teams can see an error with its context.
               </p>
             </article>
             <article class="reveal">
-              <span class="num">04</span>
-              <h3>Judgment</h3>
+              <div class="skill-head">
+                <span class="icon icon-saffron" aria-hidden="true"><i class="ph-duotone ph-scales"></i></span>
+                <div>
+                  <span class="num">04</span>
+                  <h3>Judgment</h3>
+                </div>
+              </div>
               <p>
                 Design review, code review that looks past syntax, production triage, and mentoring.
                 AI-assisted development for docs, tests, and review support, with a person kept on the control path.
               </p>
             </article>
           </div>
-          <p class="stack">
-            <span>Stack</span>
-            Java, Spring Boot, Kafka, Kafka Streams, microservices, REST, OpenTelemetry, Jaeger, Node.js,
-            TypeScript, AngularJS, OracleDB, ServiceNow, AWS Lambda, API Gateway, MSK, SQS, SNS, DynamoDB,
-            CloudWatch, Jenkins, Git.
-          </p>
+          <ul class="stack">
+            <li>
+              <i class="ph-duotone ph-code" aria-hidden="true"></i>
+              <span><strong>Languages</strong> Java, Spring Boot, Node.js, TypeScript, AngularJS, REST, microservices</span>
+            </li>
+            <li>
+              <i class="ph-duotone ph-flow-arrow" aria-hidden="true"></i>
+              <span><strong>Streaming</strong> Kafka, Kafka Streams, MSK, OpenTelemetry, Jaeger</span>
+            </li>
+            <li>
+              <i class="ph-duotone ph-cloud" aria-hidden="true"></i>
+              <span><strong>Cloud</strong> AWS Lambda, API Gateway, SQS, SNS, CloudWatch</span>
+            </li>
+            <li>
+              <i class="ph-duotone ph-database" aria-hidden="true"></i>
+              <span><strong>Systems</strong> OracleDB, DynamoDB, ServiceNow, Jenkins, Git</span>
+            </li>
+          </ul>
+          <p class="bridge">Those names are the tools. The next three are where they had to hold up.</p>
         </div>
       </section>
 
       <section class="band tint-copper" id="work" aria-labelledby="work-title">
         <div class="wrap">
-          <p class="kicker">02 — Selected work</p>
-          <h2 id="work-title">Selected work</h2>
+          <p class="kicker">02</p>
+          <h2 id="work-title">Which stories should I hear?</h2>
+          <p class="talk">One program is in delivery now. One is the streaming platform the patterns came from. One is a support tool that had to check access before it showed a record.</p>
           <div class="cases">
             <article class="case reveal">
               <div>
                 <p class="case-meta">Current</p>
-                <h3>Delivery and application lead</h3>
+                <div class="case-title">
+                  <span class="icon icon-copper" aria-hidden="true"><i class="ph-duotone ph-bank"></i></span>
+                  <h3>Delivery and application lead</h3>
+                </div>
                 <p class="case-meta">Large Canadian financial institution</p>
               </div>
               <div>
@@ -192,7 +243,10 @@
             <article class="case reveal">
               <div>
                 <p class="case-meta">Prior engagement</p>
-                <h3>Real-time banking and data platforms</h3>
+                <div class="case-title">
+                  <span class="icon icon-teal" aria-hidden="true"><i class="ph-duotone ph-pulse"></i></span>
+                  <h3>Real-time banking and data platforms</h3>
+                </div>
                 <p class="case-meta">Large US financial institution</p>
               </div>
               <div>
@@ -213,7 +267,10 @@
             <article class="case reveal">
               <div>
                 <p class="case-meta">Platform</p>
-                <h3>Error handling and support tooling</h3>
+                <div class="case-title">
+                  <span class="icon icon-berry" aria-hidden="true"><i class="ph-duotone ph-headset"></i></span>
+                  <h3>Error handling and support tooling</h3>
+                </div>
                 <p class="case-meta">Node.js · AngularJS · OracleDB · ServiceNow</p>
               </div>
               <div>
@@ -230,16 +287,21 @@
               </div>
             </article>
           </div>
+          <p class="bridge">The systems are the record of the decisions. This is how those decisions get made.</p>
         </div>
       </section>
 
       <section class="band tint-berry" id="method" aria-labelledby="method-title">
         <div class="wrap">
-          <p class="kicker">03 — Method</p>
-          <h2 id="method-title">How I work</h2>
+          <p class="kicker">03</p>
+          <h2 id="method-title">How do you decide?</h2>
+          <p class="talk">Same three checks in a design review and on a production incident: boundaries, the contract, then impact.</p>
           <div class="method-grid">
             <article class="reveal">
-              <h3>Architecture</h3>
+              <div class="skill-head">
+                <span class="icon icon-teal" aria-hidden="true"><i class="ph-duotone ph-tree-structure"></i></span>
+                <h3>Architecture</h3>
+              </div>
               <p>
                 The deepest background is Java, Spring Boot, and Kafka. The same discipline applies to Node.js
                 and Lambda: focused handlers, clear service boundaries, reusable error handling, practical tests,
@@ -247,14 +309,20 @@
               </p>
             </article>
             <article class="reveal">
-              <h3>Code review</h3>
+              <div class="skill-head">
+                <span class="icon icon-copper" aria-hidden="true"><i class="ph-duotone ph-magnifying-glass"></i></span>
+                <h3>Code review</h3>
+              </div>
               <p>
                 Past syntax. API contracts, authentication, authorization, PII, idempotency, error paths,
                 testability, dependency behavior, database access, and whether the component can be reused safely.
               </p>
             </article>
             <article class="reveal">
-              <h3>Production triage</h3>
+              <div class="skill-head">
+                <span class="icon icon-berry" aria-hidden="true"><i class="ph-duotone ph-lightning"></i></span>
+                <h3>Production triage</h3>
+              </div>
               <p>
                 Impact and scope first. Then errors, latency, memory, concurrency, dependency health, queues,
                 the latest release, and correlation IDs across logs and traces. Separate code, configuration,
@@ -262,25 +330,27 @@
               </p>
             </article>
           </div>
+          <p class="bridge">The method is the current practice. The record is how it was built.</p>
         </div>
       </section>
 
       <section class="band" id="record" aria-labelledby="record-title">
         <div class="wrap">
-          <p class="kicker">04 — Record</p>
-          <h2 id="record-title">Record</h2>
+          <p class="kicker">04</p>
+          <h2 id="record-title">Where did you start?</h2>
+          <p class="talk">Senior Manager at EY is the present tense. The Kafka and delivery work before it is still the technical base.</p>
           <ol class="record reveal">
             <li>
               <p class="when">Current · Vancouver</p>
               <div>
-                <h3>Senior Manager <span class="org">EY</span></h3>
+                <h3><i class="ph ph-briefcase" aria-hidden="true"></i> Senior Manager <span class="org">EY</span></h3>
                 <p>Banking technology, platform engineering, and solutions architecture.</p>
               </div>
             </li>
             <li>
               <p class="when">Nov 2024 – 2026 · Vancouver</p>
               <div>
-                <h3>Senior Managing Solutions Architect <span class="org">IBM Canada</span></h3>
+                <h3><i class="ph ph-buildings" aria-hidden="true"></i> Senior Managing Solutions Architect <span class="org">IBM Canada</span></h3>
                 <p>
                   Application and data architecture for an enterprise streaming platform on Confluent Kafka and
                   Redpanda, including platform governance for banking domains.
@@ -290,7 +360,7 @@
             <li>
               <p class="when">Apr 2022 – Oct 2024 · Vancouver</p>
               <div>
-                <h3>Solutions Architect <span class="org">IBM Canada</span></h3>
+                <h3><i class="ph ph-tree-structure" aria-hidden="true"></i> Solutions Architect <span class="org">IBM Canada</span></h3>
                 <p>
                   Reconciliation and governance for Kafka pipelines, recovery and throughput for stateful
                   applications, mentoring, and architecture proposals for stakeholders.
@@ -300,7 +370,7 @@
             <li>
               <p class="when">Apr 2019 – Mar 2022 · Toronto</p>
               <div>
-                <h3>Software Engineer, Backend / Data <span class="org">IBM Canada</span></h3>
+                <h3><i class="ph ph-code" aria-hidden="true"></i> Software Engineer, Backend / Data <span class="org">IBM Canada</span></h3>
                 <p>
                   Kafka microservices in Spring Boot and KStreams, REST APIs, CI/CD, and platform scale during
                   acquisitions.
@@ -310,7 +380,7 @@
             <li>
               <p class="when">Sept 2017 – Dec 2019 · Toronto</p>
               <div>
-                <h3>Computer Science Lecturer <span class="org">ICALC School</span></h3>
+                <h3><i class="ph ph-chalkboard-teacher" aria-hidden="true"></i> Computer Science Lecturer <span class="org">ICALC School</span></h3>
                 <p>
                   Python for novice and intermediate students. Course materials, exercises, and assessments for
                   elementary and middle-school classes.
@@ -320,72 +390,74 @@
             <li>
               <p class="when">May – Sept 2017</p>
               <div>
-                <h3>Software Engineer Intern <span class="org">Freshii</span></h3>
+                <h3><i class="ph ph-storefront" aria-hidden="true"></i> Software Engineer Intern <span class="org">Freshii</span></h3>
                 <p>Online ordering in Vue, with CI/CD and closer parity between development and production.</p>
               </div>
             </li>
             <li>
               <p class="when">May – Sept 2017</p>
               <div>
-                <h3>Software Consultant Intern <span class="org">IBM Canada</span></h3>
+                <h3><i class="ph ph-presentation" aria-hidden="true"></i> Software Consultant Intern <span class="org">IBM Canada</span></h3>
                 <p>Technical presentations and demos on conversational business solutions for clients and executives.</p>
               </div>
             </li>
             <li>
               <p class="when">Jan – May 2017</p>
               <div>
-                <h3>Software Engineer Intern <span class="org">IBM Canada</span></h3>
+                <h3><i class="ph ph-code" aria-hidden="true"></i> Software Engineer Intern <span class="org">IBM Canada</span></h3>
                 <p>A full-stack build on React, Node, Express, and IBM Cloud.</p>
               </div>
             </li>
             <li>
               <p class="when">May – Sept 2016</p>
               <div>
-                <h3>Agile Software Engineer Intern <span class="org">Pivotal Labs</span></h3>
+                <h3><i class="ph ph-device-mobile" aria-hidden="true"></i> Agile Software Engineer Intern <span class="org">Pivotal Labs</span></h3>
                 <p>Android development for the Lincoln and Ford app, including gains in downloads and Play Store rating.</p>
               </div>
             </li>
             <li>
               <p class="when">Sept – Dec 2015</p>
               <div>
-                <h3>Agile Test Engineer Intern <span class="org">Pivotal Labs</span></h3>
+                <h3><i class="ph ph-bug" aria-hidden="true"></i> Agile Test Engineer Intern <span class="org">Pivotal Labs</span></h3>
                 <p>Automation tests for Android applications with Espresso.</p>
               </div>
             </li>
             <li>
               <p class="when">Jan – May 2015</p>
               <div>
-                <h3>RD&amp;D Engineering Intern <span class="org">Hydro One</span></h3>
+                <h3><i class="ph ph-lightning" aria-hidden="true"></i> RD&amp;D Engineering Intern <span class="org">Hydro One</span></h3>
                 <p>InfoExtract, a data extraction tool in C#, alongside HVDC, HVAC, and power-flow controllers.</p>
               </div>
             </li>
             <li>
               <p class="when">Alumni</p>
               <div>
-                <h3>University of Waterloo</h3>
+                <h3><i class="ph ph-graduation-cap" aria-hidden="true"></i> University of Waterloo</h3>
                 <p>Alumni.</p>
               </div>
             </li>
           </ol>
+          <p class="bridge">If the fit is right, the next step is a note.</p>
         </div>
       </section>
 
       <section class="band tint-saffron" id="contact" aria-labelledby="contact-title">
         <div class="wrap">
-          <p class="kicker">05 — Contact</p>
-          <h2 id="contact-title">Contact</h2>
+          <p class="kicker">05</p>
+          <h2 id="contact-title">Want to continue?</h2>
+          <p class="talk">The address is the direct line. The résumé is the same account, in the form a process expects.</p>
           <p class="contact-lead reveal">
-            <a href="mailto:michaelykcai@gmail.com">michaelykcai@gmail.com</a>
+            <a href="mailto:michaelykcai@gmail.com"><i class="ph-duotone ph-envelope-simple" aria-hidden="true"></i> michaelykcai@gmail.com</a>
           </p>
           <ul class="contact-links reveal">
             <li>
-              <a rel="me" href="https://ca.linkedin.com/in/yuankuncai">LinkedIn</a>
+              <a rel="me" href="https://ca.linkedin.com/in/yuankuncai"><i class="ph ph-linkedin-logo" aria-hidden="true"></i> LinkedIn</a>
             </li>
             <li>
-              <a rel="me" href="https://github.com/ykcai">GitHub</a>
+              <a rel="me" href="https://github.com/ykcai"><i class="ph ph-github-logo" aria-hidden="true"></i> GitHub</a>
             </li>
             <li>
-              <a href="cvs/Michael-Cai.pdf">Résumé</a>
+              <a href="cvs/Michael-Cai.pdf"><i class="ph ph-file-text" aria-hidden="true"></i> Résumé</a>
             </li>
           </ul>
         </div>
