@@ -1,13 +1,20 @@
 :root {
-  --paper: #f4f1ea;
-  --ink: #1a1714;
+  --paper: #f7f3ea;
+  --ink: #1c1915;
   --ink-soft: #3f3832;
   --muted: #5f584f;
-  --line: #ddd6c8;
-  --bronze: #7a4e28;
-  --bronze-soft: #e7d9cc;
+  --line: #e3d7c6;
+  --bronze: #8f3d1e;
+  --bronze-soft: #f0d2c2;
+  --copper: #8f3d1e;
+  --teal: #0c6a63;
+  --berry: #8a3450;
+  --saffron: #8a5a10;
+  --copper-bright: #c4512c;
+  --teal-bright: #148f86;
   --header: 4.25rem;
   --measure: 68rem;
+  --animate-duration: 0.7s;
   --sans: "Instrument Sans", "Avenir Next", "Segoe UI", sans-serif;
   --serif: "Instrument Serif", "Iowan Old Style", Palatino, "Palatino Linotype", serif;
 }
@@ -108,6 +115,7 @@ nav a {
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+  transition: color 0.2s ease, box-shadow 0.2s ease;
 }
 
 nav a:hover,
@@ -123,7 +131,12 @@ main { padding-bottom: 5rem; }
 
 section { scroll-margin-top: 5.5rem; }
 
-.hero { padding: 4.5rem 0 5.5rem; }
+.hero {
+  padding: 4.5rem 0 5.5rem;
+  background:
+    radial-gradient(ellipse 46% 42% at 92% 0%, rgba(196, 81, 44, 0.18), transparent 62%),
+    radial-gradient(ellipse 42% 48% at 0% 88%, rgba(20, 143, 134, 0.16), transparent 58%);
+}
 
 .hero-head {
   display: grid;
@@ -135,6 +148,13 @@ section { scroll-margin-top: 5.5rem; }
   height: 6.75rem;
   object-fit: cover;
   object-position: center 18%;
+  box-shadow: 0.55rem 0.55rem 0 var(--teal-bright);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.portrait:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 0.8rem 0.8rem 0 var(--copper-bright);
 }
 
 .kicker,
@@ -194,6 +214,80 @@ h1 {
 }
 
 .now p { margin: 0; }
+
+.now time { color: var(--saffron); }
+
+.tint-teal { background: #eef6f4; }
+.tint-copper { background: #fbf3ed; }
+.tint-berry { background: #f8f1f3; }
+.tint-saffron { background: #fbf6ec; }
+
+#practice .kicker { color: var(--teal); }
+#work .kicker { color: var(--copper); }
+#method .kicker { color: var(--berry); }
+#record .kicker { color: var(--saffron); }
+#contact .kicker { color: var(--teal); }
+
+.practice-list article:nth-child(1) .num { color: var(--teal); }
+.practice-list article:nth-child(2) .num { color: var(--copper); }
+.practice-list article:nth-child(3) .num { color: var(--berry); }
+.practice-list article:nth-child(4) .num { color: var(--saffron); }
+
+.method-grid article:nth-child(1) { border-top-color: var(--teal); }
+.method-grid article:nth-child(2) { border-top-color: var(--copper); }
+.method-grid article:nth-child(3) { border-top-color: var(--berry); }
+
+.case h3,
+.contact-links a,
+.mark {
+  transition: color 0.25s ease;
+}
+
+.case:hover h3 { color: var(--copper); }
+
+nav a:nth-child(1):hover { color: var(--teal); }
+nav a:nth-child(2):hover { color: var(--copper); }
+nav a:nth-child(3):hover { color: var(--berry); }
+nav a:nth-child(4):hover { color: var(--saffron); }
+nav a:nth-child(5):hover { color: var(--teal); }
+
+.record li {
+  transition: background-color 0.25s ease;
+}
+
+.record li:hover { background: rgba(196, 81, 44, 0.07); }
+
+.place { color: var(--teal); }
+
+.contact-links li:nth-child(1) a:hover { color: var(--teal); }
+.contact-links li:nth-child(2) a:hover { color: var(--copper); }
+.contact-links li:nth-child(3) a:hover { color: var(--berry); }
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate__fadeInUp { animation-name: rise; }
+
+.hero .portrait { animation-delay: 0.05s; }
+.hero h1 { animation-delay: 0.08s; }
+.role { animation-delay: 0.18s; }
+.lede { animation-delay: 0.28s; }
+.identity { animation-delay: 0.4s; }
+.now { animation-delay: 0.52s; }
+
+.practice-list article:nth-child(2).animate__animated { animation-delay: 0.08s; }
+.practice-list article:nth-child(3).animate__animated { animation-delay: 0.16s; }
+.practice-list article:nth-child(4).animate__animated { animation-delay: 0.24s; }
+.method-grid article:nth-child(2).animate__animated { animation-delay: 0.08s; }
+.method-grid article:nth-child(3).animate__animated { animation-delay: 0.16s; }
 
 .band {
   padding: 4.75rem 0;
@@ -293,7 +387,8 @@ h3 {
 .record li {
   display: grid;
   gap: 0.2rem 2rem;
-  padding: 1.15rem 0;
+  padding: 1.15rem 0.75rem;
+  margin-inline: -0.75rem;
   border-top: 1px solid var(--line);
 }
 
@@ -371,8 +466,14 @@ h3 {
   .band { padding: 6rem 0; }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal:not(.animate__animated) { opacity: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .portrait,
+  .portrait:hover { transform: none; transition: none; }
 }
 
 @media print {

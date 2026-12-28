@@ -9,7 +9,7 @@
       content="Michael Cai is a Senior Manager at EY in Vancouver. Banking technology, platform engineering, and solutions architecture: real-time data, Kafka, and delivery leadership."
     />
     <link rel="canonical" href="https://michaelcai.me/" />
-    <meta name="theme-color" content="#f4f1ea" />
+    <meta name="theme-color" content="#f7f3ea" />
     <meta property="og:title" content="Michael Cai — Senior Manager, Banking Technology" />
     <meta
       property="og:description"
@@ -27,7 +27,12 @@
       href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&display=swap"
       rel="stylesheet"
     />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+    />
     <link rel="stylesheet" href="css/v2.css" />
+    <script>document.documentElement.classList.add("js");</script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -83,20 +88,24 @@
       <section class="hero" id="top" aria-labelledby="name">
         <div class="wrap">
           <div class="hero-head">
-            <img class="portrait" src="dp.jpg" alt="Portrait of Michael Cai" />
+            <img
+              class="portrait animate__animated animate__fadeIn"
+              src="dp.jpg"
+              alt="Portrait of Michael Cai"
+            />
             <div>
               <p class="place">Vancouver · EY</p>
-              <h1 id="name">Michael<br />Cai</h1>
+              <h1 id="name" class="animate__animated animate__fadeInUp">Michael<br />Cai</h1>
             </div>
           </div>
-          <p class="role">Senior Manager · Banking technology, platform engineering, solutions architecture</p>
-          <p class="lede">Banking platforms, real-time data, and delivery that holds.</p>
-          <p class="identity">
+          <p class="role animate__animated animate__fadeInUp">Senior Manager · Banking technology, platform engineering, solutions architecture</p>
+          <p class="lede animate__animated animate__fadeInUp">Banking platforms, real-time data, and delivery that holds.</p>
+          <p class="identity animate__animated animate__fadeInUp">
             I lead modern banking platforms in financial services: Kafka and event-driven architecture,
             cloud-aligned systems, and the operating discipline around them. Governance, release readiness,
             and the teams who ship.
           </p>
-          <div class="now">
+          <div class="now animate__animated animate__fadeInUp">
             <time datetime="2026-12">Now · December 2026</time>
             <p>
               Delivery and application lead for a modernization program at a large Canadian financial institution.
@@ -106,12 +115,12 @@
         </div>
       </section>
 
-      <section class="band" id="practice" aria-labelledby="practice-title">
+      <section class="band tint-teal" id="practice" aria-labelledby="practice-title">
         <div class="wrap">
           <p class="kicker">01 — Practice</p>
           <h2 id="practice-title">Practice</h2>
           <div class="practice-list">
-            <article>
+            <article class="reveal">
               <span class="num">01</span>
               <h3>Platforms</h3>
               <p>
@@ -119,7 +128,7 @@
                 reconciliation, and the tracing standards that keep a platform operable after it ships.
               </p>
             </article>
-            <article>
+            <article class="reveal">
               <span class="num">02</span>
               <h3>Delivery</h3>
               <p>
@@ -128,7 +137,7 @@
                 roadmap a client can actually run.
               </p>
             </article>
-            <article>
+            <article class="reveal">
               <span class="num">03</span>
               <h3>Integration</h3>
               <p>
@@ -136,7 +145,7 @@
                 entitlement checks, and internal tooling built so support teams can see an error with its context.
               </p>
             </article>
-            <article>
+            <article class="reveal">
               <span class="num">04</span>
               <h3>Judgment</h3>
               <p>
@@ -154,12 +163,12 @@
         </div>
       </section>
 
-      <section class="band" id="work" aria-labelledby="work-title">
+      <section class="band tint-copper" id="work" aria-labelledby="work-title">
         <div class="wrap">
           <p class="kicker">02 — Selected work</p>
           <h2 id="work-title">Selected work</h2>
           <div class="cases">
-            <article class="case">
+            <article class="case reveal">
               <div>
                 <p class="case-meta">Current</p>
                 <h3>Delivery and application lead</h3>
@@ -180,7 +189,7 @@
               </div>
             </article>
 
-            <article class="case">
+            <article class="case reveal">
               <div>
                 <p class="case-meta">Prior engagement</p>
                 <h3>Real-time banking and data platforms</h3>
@@ -201,7 +210,7 @@
               </div>
             </article>
 
-            <article class="case">
+            <article class="case reveal">
               <div>
                 <p class="case-meta">Platform</p>
                 <h3>Error handling and support tooling</h3>
@@ -224,12 +233,12 @@
         </div>
       </section>
 
-      <section class="band" id="method" aria-labelledby="method-title">
+      <section class="band tint-berry" id="method" aria-labelledby="method-title">
         <div class="wrap">
           <p class="kicker">03 — Method</p>
           <h2 id="method-title">How I work</h2>
           <div class="method-grid">
-            <article>
+            <article class="reveal">
               <h3>Architecture</h3>
               <p>
                 The deepest background is Java, Spring Boot, and Kafka. The same discipline applies to Node.js
@@ -237,14 +246,14 @@
                 and observability from the start.
               </p>
             </article>
-            <article>
+            <article class="reveal">
               <h3>Code review</h3>
               <p>
                 Past syntax. API contracts, authentication, authorization, PII, idempotency, error paths,
                 testability, dependency behavior, database access, and whether the component can be reused safely.
               </p>
             </article>
-            <article>
+            <article class="reveal">
               <h3>Production triage</h3>
               <p>
                 Impact and scope first. Then errors, latency, memory, concurrency, dependency health, queues,
@@ -260,7 +269,7 @@
         <div class="wrap">
           <p class="kicker">04 — Record</p>
           <h2 id="record-title">Record</h2>
-          <ol class="record">
+          <ol class="record reveal">
             <li>
               <p class="when">Current · Vancouver</p>
               <div>
@@ -361,14 +370,14 @@
         </div>
       </section>
 
-      <section class="band" id="contact" aria-labelledby="contact-title">
+      <section class="band tint-saffron" id="contact" aria-labelledby="contact-title">
         <div class="wrap">
           <p class="kicker">05 — Contact</p>
           <h2 id="contact-title">Contact</h2>
-          <p class="contact-lead">
+          <p class="contact-lead reveal">
             <a href="mailto:michaelykcai@gmail.com">michaelykcai@gmail.com</a>
           </p>
-          <ul class="contact-links">
+          <ul class="contact-links reveal">
             <li>
               <a rel="me" href="https://ca.linkedin.com/in/yuankuncai">LinkedIn</a>
             </li>
@@ -400,7 +409,7 @@
 
         function mark() {
           var line = window.scrollY + 140;
-          var current = sections[0];
+          var current = null;
           sections.forEach(function (section) {
             if (section.offsetTop <= line) current = section;
           });
@@ -413,6 +422,24 @@
 
         mark();
         window.addEventListener("scroll", mark, { passive: true });
+
+        var nodes = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduce || !("IntersectionObserver" in window)) return;
+
+        var io = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return;
+              entry.target.classList.add("animate__animated", "animate__fadeInUp");
+              io.unobserve(entry.target);
+            });
+          },
+          { threshold: 0, rootMargin: "0px 0px -40px 0px" }
+        );
+        nodes.forEach(function (node) {
+          io.observe(node);
+        });
       })();
     </script>
   </body>
