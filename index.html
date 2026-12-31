@@ -128,6 +128,7 @@
         <nav aria-label="Sections">
           <a href="#practice">What I do</a>
           <a href="#work">Projects</a>
+          <a class="nav-streaming" href="streaming.html">Streaming</a>
           <a href="#method">How I work</a>
           <a href="#record">Background</a>
           <a href="#contact">Contact</a>
@@ -300,6 +301,7 @@
                   base images, evidence for the auditors, and careful rollouts. I presented the design options
                   and the delivery risks to architecture boards and to executives.
                 </p>
+                <p class="stream-cta"><a href="streaming.html">Follow one record, hop by hop</a></p>
               </div>
             </article>
 
@@ -502,7 +504,7 @@
 
     <footer class="colophon">
       <div class="wrap">
-        <p>Michael Cai · Vancouver · Updated December 2026</p>
+        <p>Michael Cai · Vancouver · 2026</p>
       </div>
     </footer>
 
@@ -511,7 +513,9 @@
         var links = Array.prototype.slice.call(document.querySelectorAll("nav a"));
         var sections = links
           .map(function (link) {
-            return document.querySelector(link.getAttribute("href"));
+            var href = link.getAttribute("href") || "";
+            if (href.charAt(0) !== "#") return null;
+            return document.querySelector(href);
           })
           .filter(Boolean);
 

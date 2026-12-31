@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How a record gets to an API — Michael Cai</title>
+    <meta
+      name="description"
+      content="Follow one record from the mainframe through IBM MQ and Kafka to OracleDB. Raw, then Avro, then BIAN, then Java and Node.js APIs."
+    />
+    <meta name="author" content="Michael Cai" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://ykcai.github.io/streaming.html" />
+    <meta name="theme-color" content="#f7f3ea" />
+    <meta property="og:site_name" content="Michael Cai" />
+    <meta property="og:locale" content="en_CA" />
+    <meta property="og:title" content="How a record gets to an API — Michael Cai" />
+    <meta
+      property="og:description"
+      content="Follow one record from the mainframe through IBM MQ and Kafka to OracleDB. Raw, then Avro, then BIAN, then Java and Node.js APIs."
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://ykcai.github.io/streaming.html" />
+    <meta property="og:image" content="https://ykcai.github.io/dp.jpg" />
+    <meta property="og:image:alt" content="Portrait of Michael Cai" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="How a record gets to an API — Michael Cai" />
+    <meta
+      name="twitter:description"
+      content="Follow one record from the mainframe through IBM MQ and Kafka to OracleDB. Raw, then Avro, then BIAN, then Java and Node.js APIs."
+    />
+    <meta name="twitter:image" content="https://ykcai.github.io/dp.jpg" />
+    <meta name="twitter:image:alt" content="Portrait of Michael Cai" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="dp.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/duotone/style.css"
+    />
+    <link rel="stylesheet" href="css/v2.css" />
+    <link rel="stylesheet" href="css/streaming.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "url": "https://ykcai.github.io/streaming.html",
+        "name": "How a record gets to an API",
+        "description": "Follow one record from the mainframe through IBM MQ and Kafka to OracleDB. Raw, then Avro, then BIAN, then Java and Node.js APIs.",
+        "inLanguage": "en-CA",
+        "about": ["Apache Kafka", "IBM MQ", "Apache Avro", "BIAN", "Oracle Database"],
+        "author": { "@id": "https://ykcai.github.io/#michael" }
+      }
+    </script>
+  </head>
+  <body class="stream-page">
+    <a class="skip" href="#lesson">Skip to the walkthrough</a>
+    <header class="top">
+      <div class="wrap top-inner">
+        <a class="mark" href="index.html">Michael Cai</a>
+        <nav aria-label="Sections">
+          <a href="index.html#practice">What I do</a>
+          <a href="index.html#work">Projects</a>
+          <a class="nav-streaming" href="streaming.html" aria-current="page">Streaming</a>
+          <a href="index.html#method">How I work</a>
+          <a href="index.html#record">Background</a>
+          <a href="index.html#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="content">
+      <div class="wrap stream-intro">
+        <p class="kicker">Streaming</p>
+        <h1>How a record gets to an API</h1>
+        <p class="lede">Follow one record, hop by hop.</p>
+        <p class="talk">
+          This is the platform from the US bank work, the way I draw it. Mainframes and vendors, a queue, Kafka, then the APIs.
+        </p>
+      </div>
+
+      <div class="wrap lesson" id="lesson">
+        <div class="stage">
+          <div class="meter" role="group" aria-label="Where the record is">
+            <button type="button" data-goto="0">Sources</button>
+            <button type="button" data-goto="1">IBM MQ</button>
+            <button type="button" data-goto="2">Kafka</button>
+            <button type="button" data-goto="6">OracleDB</button>
+            <button type="button" data-goto="7">APIs</button>
+          </div>
+
+          <div class="board" id="board">
+            <svg class="wires" aria-hidden="true"></svg>
+            <div class="nodes">
+              <div class="node n-mainframe" data-node="mainframe">
+                <p class="node-kicker"><i class="ph-duotone ph-desktop-tower" aria-hidden="true"></i> Source</p>
+                <strong>Mainframe</strong>
+                <em>Live records</em>
+              </div>
+              <div class="node n-vendors" data-node="vendors">
+                <p class="node-kicker"><i class="ph-duotone ph-buildings" aria-hidden="true"></i> Source</p>
+                <strong>Vendors</strong>
+                <em>Third parties</em>
+              </div>
+              <div class="node n-etl" data-node="etl">
+                <p class="node-kicker"><i class="ph-duotone ph-files" aria-hidden="true"></i> Batch</p>
+                <strong>ETL</strong>
+                <em>Files, or a direct write</em>
+              </div>
+              <div class="node n-mq" data-node="mq">
+                <p class="node-kicker"><i class="ph-duotone ph-queue" aria-hidden="true"></i> Queue</p>
+                <strong>IBM MQ</strong>
+                <em>Where the live feed waits</em>
+              </div>
+              <div class="node n-connect" data-node="connect">
+                <p class="node-kicker"><i class="ph-duotone ph-plugs-connected" aria-hidden="true"></i> In</p>
+                <strong>Source Connect</strong>
+                <em>Reads the queue</em>
+              </div>
+              <div class="node n-kafka" data-node="kafka">
+                <p class="node-kicker"><i class="ph-duotone ph-flow-arrow" aria-hidden="true"></i> Stream</p>
+                <strong>Kafka</strong>
+                <em>Three shapes of the same record</em>
+                <div class="layers">
+                  <span class="layer" data-node="raw">Raw</span>
+                  <span class="layer-arrow" aria-hidden="true">→</span>
+                  <span class="layer" data-node="avro">Avro</span>
+                  <span class="layer-arrow" aria-hidden="true">→</span>
+                  <span class="layer" data-node="bian">BIAN</span>
+                </div>
+              </div>
+              <div class="node n-sink" data-node="sink">
+                <p class="node-kicker"><i class="ph-duotone ph-funnel" aria-hidden="true"></i> Out</p>
+                <strong>Sink Connect</strong>
+                <em>Writes the tables</em>
+              </div>
+              <div class="node n-oracle" data-node="oracle">
+                <p class="node-kicker"><i class="ph-duotone ph-database" aria-hidden="true"></i> Store</p>
+                <strong>OracleDB</strong>
+                <em>Tables the APIs read</em>
+              </div>
+              <div class="node n-java" data-node="java">
+                <p class="node-kicker"><i class="ph-duotone ph-code" aria-hidden="true"></i> API</p>
+                <strong>Java</strong>
+                <em>Reads the tables</em>
+              </div>
+              <div class="node n-node" data-node="node">
+                <p class="node-kicker"><i class="ph-duotone ph-code" aria-hidden="true"></i> API</p>
+                <strong>Node.js</strong>
+                <em>Same tables</em>
+              </div>
+            </div>
+            <span class="packet" data-i="0"></span>
+            <span class="packet" data-i="1"></span>
+            <span class="packet" data-i="2"></span>
+          </div>
+          <p class="caption">One square is a record. ETL can skip the queue and write Kafka itself.</p>
+        </div>
+
+        <aside class="panel">
+          <p class="step-count" id="step-count">Step 1 / 8</p>
+          <ol class="steps" id="steps"></ol>
+          <div class="step-body" aria-live="polite">
+            <h2 id="step-title"></h2>
+            <p id="step-body"></p>
+            <div class="idea">
+              <span>Key idea</span>
+              <p id="step-idea"></p>
+            </div>
+          </div>
+          <div class="transport">
+            <button type="button" id="prev">Back</button>
+            <button type="button" id="pause" aria-pressed="true">Pause</button>
+            <button type="button" id="replay">Replay</button>
+            <button type="button" id="next">Next</button>
+          </div>
+          <p class="keys" id="keys">← → step · R replay · Space pause</p>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="colophon">
+      <div class="wrap">
+        <p>Michael Cai · <a href="index.html">Back to the site</a> · <a href="cvs/Michael-Cai.pdf">Résumé</a></p>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var HOP = 880;
+        var steps = [
+          {
+            id: "sources",
+            label: "Sources",
+            title: "Mainframes and other vendors",
+            body: "The live records start on the mainframe, or with a third-party vendor. The batch path is separate. ETL is what produces those files.",
+            idea: "Two intakes. Messages from systems, and files from ETL.",
+            on: ["mainframe", "vendors", "etl"],
+            edges: [],
+            paths: [
+              { nodes: ["mainframe"], delay: 0, shift: 0, toward: "mq" },
+              { nodes: ["vendors"], delay: 220, shift: 0, toward: "mq" },
+              { nodes: ["etl"], delay: 440, shift: 0, toward: "kafka" }
+            ]
+          },
+          {
+            id: "mq",
+            label: "IBM MQ",
+            title: "The queue in front of Kafka",
+            body: "Mainframe and vendor messages go onto IBM MQ. Kafka is not reading those systems itself. The queue is the handoff.",
+            idea: "MQ is the front door for the live feed.",
+            on: ["mainframe", "vendors", "mq"],
+            edges: ["mainframe-mq", "vendors-mq"],
+            paths: [
+              { nodes: ["mainframe", "mq"], delay: 0, shift: -8 },
+              { nodes: ["vendors", "mq"], delay: 180, shift: 8 }
+            ]
+          },
+          {
+            id: "ingress",
+            label: "Into Kafka",
+            title: "Connect reads. ETL can write.",
+            body: "Source Kafka Connect clusters read the MQ queue and publish onto Kafka. ETL does not have to join that queue. It can write into Kafka directly.",
+            idea: "Pull the live feed off MQ, or let the batch job push.",
+            on: ["mq", "connect", "etl", "kafka"],
+            edges: ["mq-connect", "connect-kafka", "etl-kafka"],
+            paths: [
+              { nodes: ["mq", "connect", "kafka"], delay: 0, shift: 0 },
+              { nodes: ["etl", "kafka"], delay: 1500, shift: 10 }
+            ]
+          },
+          {
+            id: "raw",
+            label: "Raw",
+            title: "Land it raw",
+            body: "The first layer on Kafka is the raw record. Same shape it had on the queue, or in the file. We have not standardized it yet.",
+            idea: "Raw means we have not changed it yet.",
+            on: ["kafka", "raw"],
+            edges: ["connect-kafka", "etl-kafka"],
+            paths: [{ nodes: ["raw"], delay: 80, shift: 0 }]
+          },
+          {
+            id: "avro",
+            label: "Avro",
+            title: "Ingested as Avro",
+            body: "The next layer is the ingested one, in Avro. The fields have a schema, so the mapping after this is not guessing.",
+            idea: "Avro is the schema. BIAN comes after it.",
+            on: ["raw", "avro"],
+            edges: [],
+            paths: [{ nodes: ["raw", "avro"], delay: 80, shift: 0 }]
+          },
+          {
+            id: "bian",
+            label: "BIAN",
+            title: "Then the banking standard",
+            body: "After Avro, the record is mapped to BIAN. That is the standardized shape the sink connector reads.",
+            idea: "The sink reads BIAN. The mapping from raw happens once, in this layer.",
+            on: ["avro", "bian"],
+            edges: [],
+            paths: [{ nodes: ["avro", "bian"], delay: 80, shift: 0 }]
+          },
+          {
+            id: "oracle",
+            label: "OracleDB",
+            title: "A sink writes the tables",
+            body: "A sink connector cluster takes the BIAN records and stores them in OracleDB tables. Those tables are what the APIs use.",
+            idea: "One writer into the database. The sink, not each API.",
+            on: ["bian", "sink", "oracle"],
+            edges: ["kafka-sink", "sink-oracle"],
+            paths: [{ nodes: ["bian", "sink", "oracle"], delay: 60, shift: 0 }]
+          },
+          {
+            id: "apis",
+            label: "APIs",
+            title: "Java and Node.js",
+            body: "The APIs sit on those tables. Some are Java. Some are Node.js. They serve what the sink has already stored.",
+            idea: "Same tables. Two API stacks.",
+            on: ["oracle", "java", "node"],
+            edges: ["oracle-java", "oracle-node"],
+            paths: [
+              { nodes: ["oracle", "java"], delay: 80, shift: 0 },
+              { nodes: ["oracle", "node"], delay: 80, shift: 0 }
+            ]
+          }
+        ];
+
+        var edges = [
+          ["mainframe", "mq"],
+          ["vendors", "mq"],
+          ["mq", "connect"],
+          ["connect", "kafka"],
+          ["etl", "kafka"],
+          ["kafka", "sink"],
+          ["sink", "oracle"],
+          ["oracle", "java"],
+          ["oracle", "node"]
+        ];
+
+        var phases = [
+          { goto: 0, from: 0, to: 0 },
+          { goto: 1, from: 1, to: 1 },
+          { goto: 2, from: 2, to: 5 },
+          { goto: 6, from: 6, to: 6 },
+          { goto: 7, from: 7, to: 7 }
+        ];
+
+        var board = document.getElementById("board");
+        var svg = board.querySelector(".wires");
+        var packets = Array.prototype.slice.call(board.querySelectorAll(".packet"));
+        var stepList = document.getElementById("steps");
+        var meterButtons = Array.prototype.slice.call(document.querySelectorAll(".meter button"));
+        var titleEl = document.getElementById("step-title");
+        var bodyEl = document.getElementById("step-body");
+        var ideaEl = document.getElementById("step-idea");
+        var countEl = document.getElementById("step-count");
+        var prevBtn = document.getElementById("prev");
+        var nextBtn = document.getElementById("next");
+        var pauseBtn = document.getElementById("pause");
+        var replayBtn = document.getElementById("replay");
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var index = 0;
+        var playing = !reduce;
+        var elapsedBase = 0;
+        var playStart = 0;
+        var raf = 0;
+        var running = false;
+        var svgNS = "http://www.w3.org/2000/svg";
+
+        steps.forEach(function (step, i) {
+          var li = document.createElement("li");
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.innerHTML = "<b>" + (i + 1) + "</b><span>" + step.label + "</span>";
+          btn.addEventListener("click", function () { go(i); });
+          li.appendChild(btn);
+          stepList.appendChild(li);
+          step.button = btn;
+        });
+
+        function nodeEl(id) {
+          return board.querySelector('[data-node="' + id + '"]');
+        }
+
+        function box(id) {
+          var n = nodeEl(id);
+          var r = n.getBoundingClientRect();
+          var b = board.getBoundingClientRect();
+          return {
+            x: r.left - b.left,
+            y: r.top - b.top,
+            w: r.width,
+            h: r.height,
+            cx: r.left - b.left + r.width / 2,
+            cy: r.top - b.top + r.height / 2
+          };
+        }
+
+        function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+        function contains(outer, inner) {
+          return inner.x >= outer.x - 1 && inner.y >= outer.y - 1 &&
+            inner.x + inner.w <= outer.x + outer.w + 1 &&
+            inner.y + inner.h <= outer.y + outer.h + 1 &&
+            outer.w * outer.h > inner.w * inner.h + 4;
+        }
+
+        function port(fromId, toId, which) {
+          var A = box(fromId);
+          var B = box(toId);
+          var src = which === "from" ? A : B;
+          var other = which === "from" ? B : A;
+          var overlapX = Math.min(src.x + src.w, other.x + other.w) - Math.max(src.x, other.x);
+          if (overlapX > 8 && other.cy > src.cy + 4) {
+            return { x: clamp(other.cx, src.x + 14, src.x + src.w - 14), y: src.y + src.h };
+          }
+          if (overlapX > 8 && other.cy < src.cy - 4) {
+            return { x: clamp(other.cx, src.x + 14, src.x + src.w - 14), y: src.y };
+          }
+          if (other.cx >= src.cx) {
+            return { x: src.x + src.w, y: clamp(other.cy, src.y + 14, src.y + src.h - 14) };
+          }
+          return { x: src.x, y: clamp(other.cy, src.y + 14, src.y + src.h - 14) };
+        }
+
+        function draw() {
+          var b = board.getBoundingClientRect();
+          svg.setAttribute("viewBox", "0 0 " + b.width + " " + b.height);
+          svg.setAttribute("width", b.width);
+          svg.setAttribute("height", b.height);
+          while (svg.firstChild) svg.removeChild(svg.firstChild);
+          edges.forEach(function (pair) {
+            var a = port(pair[0], pair[1], "from");
+            var c = port(pair[0], pair[1], "to");
+            var line = document.createElementNS(svgNS, "line");
+            line.setAttribute("x1", a.x);
+            line.setAttribute("y1", a.y);
+            line.setAttribute("x2", c.x);
+            line.setAttribute("y2", c.y);
+            line.setAttribute("data-edge", pair[0] + "-" + pair[1]);
+            line.setAttribute("fill", "none");
+            line.setAttribute("stroke-linecap", "round");
+            svg.appendChild(line);
+          });
+          paint();
+        }
+
+        function paint() {
+          var hot = {};
+          steps[index].edges.forEach(function (key) { hot[key] = true; });
+          Array.prototype.forEach.call(svg.querySelectorAll("line"), function (line) {
+            var on = hot[line.getAttribute("data-edge")];
+            line.setAttribute("stroke", on ? "#0c6a63" : "#c9bba6");
+            line.setAttribute("stroke-width", on ? "2.4" : "1.5");
+          });
+        }
+
+        function highlight(on) {
+          var set = {};
+          on.forEach(function (id) { set[id] = true; });
+          if (set.raw || set.avro || set.bian) set.kafka = true;
+          var layerPicked = set.raw || set.avro || set.bian;
+          board.querySelectorAll("[data-node]").forEach(function (el) {
+            var id = el.getAttribute("data-node");
+            var isLayer = id === "raw" || id === "avro" || id === "bian";
+            if (isLayer && !layerPicked) {
+              el.classList.remove("is-on");
+              el.classList.remove("is-dim");
+              return;
+            }
+            el.classList.toggle("is-on", !!set[id]);
+            el.classList.toggle("is-dim", !set[id]);
+          });
+        }
+
+        function ease(t) {
+          return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        }
+
+        function place(packet, point) {
+          packet.classList.add("show");
+          packet.style.left = point.x + "px";
+          packet.style.top = point.y + "px";
+        }
+
+        function hidePacket(packet) { packet.classList.remove("show"); }
+
+        function perp(a, c, amount) {
+          var dx = c.x - a.x;
+          var dy = c.y - a.y;
+          var len = Math.hypot(dx, dy) || 1;
+          return { x: (-dy / len) * amount, y: (dx / len) * amount };
+        }
+
+        function isLayer(id) {
+          var el = nodeEl(id);
+          return !!(el && el.classList.contains("layer"));
+        }
+
+        function nudgeOut(rect, point, pad) {
+          var dx = point.x - rect.cx;
+          var dy = point.y - rect.cy;
+          var len = Math.hypot(dx, dy) || 1;
+          return { x: point.x + (dx / len) * pad, y: point.y + (dy / len) * pad };
+        }
+
+        function dock(id, shift) {
+          var r = box(id);
+          return { x: r.cx + (shift || 0), y: r.y + r.h + (isLayer(id) ? 8 : 10) };
+        }
+
+        function ride(fromId, toId, which) {
+          var id = which === "from" ? fromId : toId;
+          if (isLayer(fromId) && isLayer(toId)) return dock(id, 0);
+          if (contains(box(fromId), box(toId)) || contains(box(toId), box(fromId))) return dock(id, 0);
+          var p = port(fromId, toId, which);
+          var rect = box(id);
+          var inside = p.x > rect.x + 2 && p.x < rect.x + rect.w - 2 && p.y > rect.y + 2 && p.y < rect.y + rect.h - 2;
+          if (inside) return dock(id, 0);
+          return nudgeOut(rect, p, 9);
+        }
+
+        function pointOn(path, local) {
+          var nodes = path.nodes;
+          var shift = path.shift || 0;
+          if (nodes.length === 1) {
+            var parked = path.toward ? ride(nodes[0], path.toward, "from") : dock(nodes[0], 0);
+            return { x: parked.x + shift, y: parked.y };
+          }
+          var hops = nodes.length - 1;
+          var seg = Math.min(hops - 1, Math.max(0, Math.floor(local / HOP)));
+          var u = local >= hops * HOP ? 1 : (local - seg * HOP) / HOP;
+          u = ease(Math.max(0, Math.min(1, u)));
+          var a = ride(nodes[seg], nodes[seg + 1], "from");
+          var c = ride(nodes[seg], nodes[seg + 1], "to");
+          var off = perp(a, c, shift);
+          return {
+            x: a.x + (c.x - a.x) * u + off.x,
+            y: a.y + (c.y - a.y) * u + off.y
+          };
+        }
+
+        function duration(paths) {
+          var max = 0;
+          paths.forEach(function (path) {
+            var hops = Math.max(0, path.nodes.length - 1);
+            var end = path.delay + Math.max(HOP * 0.35, hops * HOP);
+            if (nodesHold(path)) end = path.delay + 360;
+            if (end > max) max = end;
+          });
+          return max;
+        }
+
+        function nodesHold(path) { return path.nodes.length < 2; }
+
+        function frame() {
+          raf = 0;
+          var paths = steps[index].paths;
+          var t = elapsedBase + (playing ? performance.now() - playStart : 0);
+          var end = duration(paths);
+          paths.forEach(function (path, i) {
+            var packet = packets[i];
+            if (!packet) return;
+            if (t < path.delay) {
+              hidePacket(packet);
+              return;
+            }
+            place(packet, pointOn(path, t - path.delay));
+          });
+          for (var i = paths.length; i < packets.length; i++) hidePacket(packets[i]);
+          if (t >= end) {
+            elapsedBase = end;
+            running = false;
+            playing = false;
+            pauseBtn.textContent = "Play";
+            pauseBtn.setAttribute("aria-pressed", "false");
+            return;
+          }
+          if (playing) raf = requestAnimationFrame(frame);
+        }
+
+        function start() {
+          if (raf) cancelAnimationFrame(raf);
+          elapsedBase = 0;
+          running = true;
+          if (reduce) {
+            playing = false;
+            var paths = steps[index].paths;
+            paths.forEach(function (path, i) {
+              place(packets[i], pointOn(path, 100000));
+            });
+            for (var i = paths.length; i < packets.length; i++) hidePacket(packets[i]);
+            pauseBtn.disabled = true;
+            return;
+          }
+          pauseBtn.disabled = false;
+          playing = true;
+          playStart = performance.now();
+          pauseBtn.textContent = "Pause";
+          pauseBtn.setAttribute("aria-pressed", "true");
+          raf = requestAnimationFrame(frame);
+        }
+
+        function go(next) {
+          index = Math.max(0, Math.min(steps.length - 1, next));
+          var step = steps[index];
+          highlight(step.on);
+          paint();
+          titleEl.textContent = step.title;
+          bodyEl.textContent = step.body;
+          ideaEl.textContent = step.idea;
+          countEl.textContent = "Step " + (index + 1) + " / " + steps.length;
+          steps.forEach(function (item, i) {
+            if (i === index) item.button.setAttribute("aria-current", "step");
+            else item.button.removeAttribute("aria-current");
+          });
+          meterButtons.forEach(function (btn, i) {
+            var phase = phases[i];
+            if (index >= phase.from && index <= phase.to) btn.setAttribute("aria-current", "step");
+            else btn.removeAttribute("aria-current");
+          });
+          prevBtn.disabled = index === 0;
+          nextBtn.disabled = index === steps.length - 1;
+          if (history.replaceState) history.replaceState(null, "", "#" + step.id);
+          start();
+        }
+
+        function toggle() {
+          if (reduce) return;
+          if (!running) {
+            start();
+            return;
+          }
+          if (playing) {
+            elapsedBase += performance.now() - playStart;
+            playing = false;
+            if (raf) cancelAnimationFrame(raf);
+            pauseBtn.textContent = "Play";
+            pauseBtn.setAttribute("aria-pressed", "false");
+          } else {
+            playing = true;
+            playStart = performance.now();
+            pauseBtn.textContent = "Pause";
+            pauseBtn.setAttribute("aria-pressed", "true");
+            raf = requestAnimationFrame(frame);
+          }
+        }
+
+        prevBtn.addEventListener("click", function () { go(index - 1); });
+        nextBtn.addEventListener("click", function () { go(index + 1); });
+        pauseBtn.addEventListener("click", toggle);
+        replayBtn.addEventListener("click", function () { start(); });
+        meterButtons.forEach(function (btn) {
+          btn.addEventListener("click", function () { go(Number(btn.getAttribute("data-goto"))); });
+        });
+        var jump = {
+          mainframe: 0, vendors: 0, etl: 2, mq: 1, connect: 2, kafka: 2,
+          raw: 3, avro: 4, bian: 5, sink: 6, oracle: 6, java: 7, node: 7
+        };
+        board.addEventListener("click", function (event) {
+          var target = event.target;
+          if (!target || !target.closest) return;
+          var el = target.closest("[data-node]");
+          if (!el || jump[el.getAttribute("data-node")] == null) return;
+          go(jump[el.getAttribute("data-node")]);
+        });
+
+        document.addEventListener("keydown", function (event) {
+          var tag = event.target && event.target.tagName;
+          if (tag === "INPUT" || tag === "TEXTAREA") return;
+          if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+            event.preventDefault();
+            go(index + 1);
+          } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+            event.preventDefault();
+            go(index - 1);
+          } else if (event.key === " " || event.code === "Space") {
+            if (tag === "BUTTON" || tag === "A") return;
+            event.preventDefault();
+            toggle();
+          } else if (event.key === "r" || event.key === "R") {
+            start();
+          }
+        });
+
+        if (reduce) document.getElementById("keys").textContent = "← → step";
+
+        var queued = false;
+        function layout() {
+          queued = false;
+          draw();
+          if (running && playing && !reduce) return;
+          var paths = steps[index].paths;
+          var t = elapsedBase + (playing ? performance.now() - playStart : 0);
+          paths.forEach(function (path, i) {
+            if (!packets[i]) return;
+            if (t < path.delay && playing) return;
+            place(packets[i], pointOn(path, Math.max(0, t - path.delay)));
+          });
+        }
+
+        window.addEventListener("resize", function () {
+          if (queued) return;
+          queued = true;
+          requestAnimationFrame(layout);
+        });
+
+        var startId = (location.hash || "").replace("#", "");
+        var startAt = 0;
+        steps.forEach(function (step, i) { if (step.id === startId) startAt = i; });
+
+        function boot() {
+          draw();
+          go(startAt);
+        }
+
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(boot);
+        else boot();
+      })();
+    </script>
+  </body>
+</html>
